@@ -1,10 +1,10 @@
 Import static java.lang.System.*;
 
 
-class elevator{
+public class elevator{
     int currentFloor;
     Door door;
-}
+
     
 while (true) {
     processNextStep();
@@ -22,3 +22,17 @@ void processNextStep() {
     ]
 }
 
+ void moveElevator(RequestQueue queue) {
+        Request req = queue.peek();
+
+        if (currentFloor < req.floor) {
+            currentFloor++;
+        } else if (currentFloor > req.floor) {
+            currentFloor--;
+        } else {
+            queue.poll(); // ferdig
+            door.setOpening(); // bedre enn direkte state
+        }
+    }
+
+}
